@@ -39,6 +39,7 @@ body { margin: 0; }
 .wsx-error p { margin: 8px 0; }
 .wsx-footer { margin: 20px 0 0 -16px; }
 .wsx-primary:focus-visible, .wsx-secondary:focus-visible, .wsx-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wsx-footer .wsx-secondary:focus-visible { outline-offset: -2px; }
 .wsx-root button:disabled { cursor: default; opacity: .55; }
 @media (hover: hover) {
   .wsx-primary:hover:not(:disabled) { background: var(--btn-fill-hover, color-mix(in srgb, var(--surface-2) 88%, var(--text))); }
