@@ -37,7 +37,7 @@ body { margin: 0; }
 .wsx-empty p { margin: 0 0 8px; }
 .wsx-error { color: var(--danger-text, var(--danger)); font-size: 14px; line-height: 1.5; }
 .wsx-error p { margin: 8px 0; }
-.wsx-footer { margin-top: 20px; }
+.wsx-footer { margin: 20px 0 0 -16px; }
 .wsx-primary:focus-visible, .wsx-secondary:focus-visible, .wsx-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wsx-root button:disabled { cursor: default; opacity: .55; }
 @media (hover: hover) {
