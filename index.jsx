@@ -13,20 +13,18 @@ body { margin: 0; }
 .wsx-logo { width: 56px; height: 56px; object-fit: contain; flex: 0 0 auto; }
 .wsx-header h1 { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -.03em; }
 .wsx-description { margin: 8px 0 0; max-width: 52ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.wsx-primary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 0; border-radius: 10px; color: var(--accent-fg, white); background: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.wsx-primary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 0; border-radius: 10px; color: var(--text); background: var(--btn-fill, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--btn-edge, color-mix(in srgb, var(--text) 12%, transparent)); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .wsx-create { margin: 24px 0 28px; }
 .wsx-section { border-top: 1px solid var(--border); padding-top: 12px; }
 .wsx-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .wsx-section-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
-.wsx-secondary { min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
-.wsx-secondary:hover { color: var(--text); background: var(--surface); border-radius: 8px; }
+.wsx-secondary { min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
 .wsx-search { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 12px; margin: 10px 0 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); background: var(--surface); }
 .wsx-search input { width: 100%; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; }
-.wsx-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wsx-search:focus-within { border-color: var(--focus-edge, color-mix(in srgb, var(--text) 40%, var(--border))); box-shadow: 0 0 0 1px var(--focus-edge, color-mix(in srgb, var(--text) 40%, var(--border))); }
 .wsx-search input::placeholder { color: var(--muted); }
 .wsx-list { display: grid; gap: 4px; }
 .wsx-project { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 8px; border: 0; border-radius: 10px; color: var(--text); background: transparent; font: inherit; text-align: left; cursor: pointer; }
-.wsx-project:hover { background: var(--surface); }
 .wsx-project-icon { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--project-row-accent, var(--text)) 25%, var(--border)); border-radius: 10px; color: var(--project-row-accent, var(--text)); background: var(--surface); }
 .wsx-project-copy { min-width: 0; flex: 1; display: grid; gap: 4px; }
 .wsx-project-copy strong { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -34,11 +32,16 @@ body { margin: 0; }
 .wsx-project > svg { color: var(--muted); flex-shrink: 0; }
 .wsx-empty { padding: 28px 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .wsx-empty p { margin: 0 0 8px; }
-.wsx-error { color: var(--danger); font-size: 14px; line-height: 1.5; }
+.wsx-error { color: var(--danger-text, var(--danger)); font-size: 14px; line-height: 1.5; }
 .wsx-error p { margin: 8px 0; }
 .wsx-footer { margin-top: 20px; }
 .wsx-primary:focus-visible, .wsx-secondary:focus-visible, .wsx-project:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wsx-root button:disabled { cursor: default; opacity: .55; }
+@media (hover: hover) {
+  .wsx-primary:hover:not(:disabled) { background: var(--btn-fill-hover, color-mix(in srgb, var(--surface-2) 88%, var(--text))); }
+  .wsx-secondary:hover:not(:disabled) { color: var(--text); background: var(--hover-wash, color-mix(in srgb, var(--text) 6%, transparent)); }
+  .wsx-project:hover { background: var(--surface); }
+}
 .wsx-root ::selection { color: var(--text); background: var(--accent-dim, var(--surface)); }
 @media (max-width: 520px) {
   .wsx-shell { padding-top: 20px; }
