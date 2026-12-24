@@ -53,7 +53,9 @@ test('the launcher creates and lists websites only while linking to all projects
   assert.match(source, /All projects/)
   assert.doesNotMatch(source, /Refreshing…|>Refresh<|Refresh the list/)
   assert.match(source, /--project-row-accent/)
-  assert.match(source, /min-height:\s*44px/)
+  // 36px card-action buttons keep a 44px touch band on coarse pointers.
+  assert.match(source, /min-height: var\(--card-action-height, 36px\)/)
+  assert.match(source, /@media \(any-pointer: coarse\) \{[^}]*::after/)
   assert.match(source, /:focus-visible/)
 })
 

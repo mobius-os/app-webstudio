@@ -13,14 +13,17 @@ body { margin: 0; }
 .wsx-logo { width: 56px; height: 56px; object-fit: contain; flex: 0 0 auto; }
 .wsx-header h1 { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -.03em; }
 .wsx-description { margin: 8px 0 0; max-width: 52ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.wsx-primary { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 0; border-radius: 10px; color: var(--text); background: var(--btn-fill, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--btn-edge, color-mix(in srgb, var(--text) 12%, transparent)); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+/* Buttons use Möbius's card action size (the question block's Submit); a coarse pointer gets a 44px touch band. */
+.wsx-primary, .wsx-secondary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; min-height: var(--card-action-height, 36px); padding: 0 var(--card-action-pad, 16px); border: 1px solid var(--btn-edge, color-mix(in srgb, var(--text) 12%, transparent)); border-radius: var(--card-action-radius, 9px); font: 600 var(--card-action-font, 14px)/1.2 var(--font); white-space: nowrap; cursor: pointer; }
+.wsx-primary { min-width: var(--card-action-min-width, 104px); color: var(--text); background: var(--btn-fill, var(--surface-2)); }
+@media (any-pointer: coarse) { .wsx-primary::after, .wsx-secondary::after { content: ''; position: absolute; inset: -5px 0; } }
 .wsx-create { margin: 24px 0 28px; }
 .wsx-section { border-top: 1px solid var(--border); padding-top: 12px; }
 .wsx-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .wsx-section-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
-.wsx-secondary { min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
-.wsx-search { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 12px; margin: 10px 0 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); background: var(--surface); }
-.wsx-search input { width: 100%; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; }
+.wsx-secondary { border-color: transparent; background: transparent; color: var(--muted); }
+.wsx-search { display: flex; gap: 10px; align-items: center; min-height: 40px; padding: 0 12px; margin: 10px 0 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); background: var(--surface); }
+.wsx-search input { width: 100%; min-width: 0; min-height: 38px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; }
 .wsx-search:focus-within { border-color: var(--focus-edge, color-mix(in srgb, var(--text) 40%, var(--border))); box-shadow: 0 0 0 1px var(--focus-edge, color-mix(in srgb, var(--text) 40%, var(--border))); }
 .wsx-search input::placeholder { color: var(--muted); }
 .wsx-list { display: grid; gap: 4px; }
@@ -48,7 +51,6 @@ body { margin: 0; }
   .wsx-header { align-items: flex-start; gap: 12px; }
   .wsx-logo { width: 48px; height: 48px; }
   .wsx-header h1 { font-size: 25px; }
-  .wsx-primary { width: 100%; }
 }
 `
 
