@@ -76,5 +76,28 @@
       ],
       "kind": "web"
     }
-  ]
+  ],
+  "store": {
+    "category": "create",
+    "tagline": "Build a website live with your agent.",
+    "description": "Build a website with the agent and preview it live in an in-app browser.",
+    "keywords": [
+      "webstudio",
+      "website",
+      "html",
+      "css",
+      "preview",
+      "builder",
+      "web pages",
+      "site",
+      "editor"
+    ],
+    "screenshots": [
+      {
+        "src": "static/store/webstudio-screen.webp",
+        "alt": "Web Studio app with four example website projects",
+        "label": "Keep every website you build in one place."
+      }
+    ]
+  }
 }
